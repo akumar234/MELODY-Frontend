@@ -1,4 +1,15 @@
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const DEFAULT_PROD_API = 'https://melody-backend-rlbe.onrender.com';
+
+function resolveApiBase() {
+  const configured = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+  if (configured) return configured;
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+    return DEFAULT_PROD_API;
+  }
+  return '';
+}
+
+const API_BASE = resolveApiBase();
 const AUTH_TOKEN_KEY = 'melodyAuthToken';
 
 export function getAuthToken() {
