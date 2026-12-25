@@ -1,0 +1,3 @@
+import React from "react";
+import { PLACEHOLDER_COVER } from "../api/api";
+export default function SongCard({song,liked,onPlay,onFavorite}){const handleImgError=e=>{if(e.currentTarget.src!==PLACEHOLDER_COVER)e.currentTarget.src=PLACEHOLDER_COVER};return <div className="song-card" onClick={onPlay}><div className="song-image"><img src={song.image||PLACEHOLDER_COVER} alt={song.title} onError={handleImgError}/><button className="card-play" onClick={e=>{e.stopPropagation();onPlay()}}>▶</button></div><div className="song-info"><div><h3>{song.title}</h3><p>{song.artist}</p></div><button className={`favorite-btn ${liked?"liked":""}`} onClick={onFavorite}>{liked?"♥":"♡"}</button></div></div>}

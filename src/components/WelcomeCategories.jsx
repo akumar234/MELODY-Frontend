@@ -1,0 +1,4 @@
+import React from "react";
+export default function WelcomeCategories(props){ const {onAuth,onClose,onTogglePassword,onSubmit,onBackdrop,onMode}=props; return (<>
+<section className="section reveal" id="categories"> <div className="section-heading"> <h2>Explore <span>Music Genres</span></h2> <p>Find the perfect sound for every moment.</p> </div> <div className="category-grid"> <div className="category-card"> <div className="emoji">🎸</div> <h3>Rock</h3> <p>Feel the powerful beats.</p> </div> <div className="category-card"> <div className="emoji">🎧</div> <h3>Pop</h3> <p>Enjoy the latest hits.</p> </div> <div className="category-card"> <div className="emoji">🎤</div> <h3>Hip Hop</h3> <p>Experience rhythm and flow.</p> </div> <div className="category-card"> <div className="emoji">🌙</div> <h3>Chill</h3> <p>Relax with peaceful music.</p> </div> </div> </section>
+</>); }

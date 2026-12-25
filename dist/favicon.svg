@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="melodyGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#melodyGrad)"/>
+  <circle cx="24" cy="43" r="7.5" fill="#ffffff"/>
+  <circle cx="43" cy="39" r="6.5" fill="#ffffff"/>
+  <path d="M31.5 43V19.5L49.5 15V39" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31.5 26.5L49.5 22" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,4 @@
+import React from "react";
+export default function WelcomeWhy(props){ const {onAuth,onClose,onTogglePassword,onSubmit,onBackdrop,onMode}=props; return (<>
+<section className="section why-section reveal" id="about"> <div className="section-heading"> <h2>Why Choose <span>Melody?</span></h2> <p>Everything you need for your music journey.</p> </div> <div className="features"> <div className="feature"> <div className="icon">🎵</div> <h3>Unlimited Music</h3> <p>Explore your favorite music and discover new songs across different genres.</p> </div> <div className="feature"> <div className="icon">💜</div> <h3>Your Favorites</h3> <p>Save your favorite songs and build your personal music collection.</p> </div> <div className="feature"> <div className="icon">🎧</div> <h3>Great Experience</h3> <p>Enjoy a beautiful music experience with a simple and modern interface.</p> </div> </div> </section>
+</>); }
