@@ -1,4 +1,25 @@
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const AUTH_TOKEN_KEY = 'melodyAuthToken';
+
+export function getAuthToken() {
+  try {
+    return localStorage.getItem(AUTH_TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setAuthToken(token) {
+  try {
+    if (token) {
+      localStorage.setItem(AUTH_TOKEN_KEY, token);
+    } else {
+      localStorage.removeItem(AUTH_TOKEN_KEY);
+    }
+  } catch {
+    // Ignore storage errors (e.g. private mode restrictions)
+  }
+}
 
 function getFallbackOrigin() {
   if (typeof window === 'undefined') return 'http://localhost:3000';
@@ -8,9 +29,14 @@ function getFallbackOrigin() {
 
 async function execFetch(url, options) {
   const isFormData = options.body instanceof FormData;
+  const token = getAuthToken();
   const headers = isFormData
     ? { ...(options.headers || {}) }
     : { 'Content-Type': 'application/json', ...(options.headers || {}) };
+
+  if (token && !headers.Authorization) {
+    headers.Authorization = `Bearer ${token}`;
+  }
 
   const response = await fetch(url, {
     credentials: 'include',
@@ -34,7 +60,9 @@ async function request(path, options = {}) {
     if (!response.ok) {
       if (response.status >= 500 && !data.message) {
         throw new Error(
-          'Backend server is not responding on port 3000. Start it with "npm start" in D:\\MUSIC CLONE\\spotifyclone.'
+          API_BASE
+            ? 'Backend server is starting up or unavailable. Please wait a moment and try again.'
+            : 'Backend server is not responding on port 3000. Start it with "npm start" in D:\\MUSIC CLONE\\spotifyclone.'
         );
       }
       const err = new Error(data.message || `Request failed (${response.status})`);
@@ -45,7 +73,9 @@ async function request(path, options = {}) {
   } catch (err) {
     if (err.name === 'TypeError') {
       throw new Error(
-        'Cannot connect to backend on port 3000. Run "npm start" in D:\\MUSIC CLONE\\spotifyclone.'
+        API_BASE
+          ? 'Cannot connect to backend server. It may be waking up—please try again in a few seconds.'
+          : 'Cannot connect to backend on port 3000. Run "npm start" in D:\\MUSIC CLONE\\spotifyclone.'
       );
     }
     throw err;
